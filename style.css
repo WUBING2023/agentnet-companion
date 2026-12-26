@@ -143,6 +143,9 @@ h1 {
 h1.long { font-size: clamp(22px,2.4vw,33px) }
 #when { font-size: 14px; color: #ffe5a2; margin-bottom: 10px; letter-spacing: .05em }
 #detail { margin: 13px auto 0; font-size: clamp(15px,1.21vw,18px); line-height: 1.75; color: #f2f3ff }
+.example { display: block; max-width: 32em; margin: auto; text-wrap: balance; user-select: all }
+.hint { display: block; margin-top: 7px; color: #e1e6ff; font-size: 14px; line-height: 1.5 }
+#detail:has(.example) { min-height: 5.4em }
 .demo #detail { min-height: 3.5em }
 .jump, .read-more {
   font-size: 14px; font-weight: 550; white-space: nowrap;
@@ -238,6 +241,15 @@ dialog p + p { margin-top: 8px }
 .row span { overflow-wrap: anywhere }
 .row.danger { color: #a53544 }
 .row.accent { color: var(--indigo); font-weight: 600 }
+.history-view {
+  display: flex; padding: 4px; gap: 4px; margin: 0 0 4px;
+  position: sticky; top: 0; z-index: 1; background: #e9edf8; border-radius: 15px;
+  box-shadow: 0 -12px 0 var(--paper);
+}
+.history-view button { flex: 1; font-size: 14px; min-height: 42px; border-radius: 12px; color: #535e7d }
+.history-view button[aria-pressed=true] {
+  background: #fff; color: #2c429f; box-shadow: 0 2px 6px #28376213; font-weight: 600;
+}
 .moment { position: relative; padding-left: 23px }
 .moment::before {
   content: "";
