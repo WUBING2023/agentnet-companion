@@ -1,0 +1,358 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #fff;
+  background: #243579;
+  --ink: #1e2848;
+  --indigo: #354db5;
+  --paper: #fafaff;
+  --ease: cubic-bezier(.23,1,.32,1);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p { margin: 0 }
+body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  isolation: isolate;
+}
+body:has(dialog[open]) { overflow: hidden }
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(180deg,#1018506b, #253e831c 22%, transparent 42%, #2028643d 55%, #111849c7 78%, #0f1948e6),
+    url("./assets/plaza.webp") center 42% / cover no-repeat;
+}
+button, a {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color .18s ease, transform .16s var(--ease), box-shadow .18s ease;
+}
+button:disabled { opacity: .65; cursor: wait }
+button:active:not(:disabled), a:active { transform: scale(.97) }
+:focus-visible { outline: 3px solid #ffd977; outline-offset: 4px }
+header, nav, .brand, .soft, .round, #actions, #controls, .panel-top, .row, .action {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding: clamp(19px,3.8vh,42px) clamp(20px,4.5vw,82px) 0;
+  position: relative;
+  z-index: 1;
+}
+.brand {
+  font: 700 clamp(21px,2vw,27px)/1.1 "Segoe UI", system-ui, sans-serif;
+  gap: 9px;
+  letter-spacing: -.04em;
+  text-shadow: 0 2px 15px #17244d44;
+}
+.brand svg { width: 1.46em; overflow: visible }
+nav, .soft { gap: 9px }
+.soft, .round {
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 99px;
+  justify-content: center;
+}
+.soft {
+  padding: 0 17px;
+  border: 1px solid #ffffff40;
+  background: #2633694a;
+  backdrop-filter: blur(16px);
+}
+.round { padding: 0 }
+button svg {
+  width: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto 0;
+  padding: 0 0 clamp(42px,8vh,125px);
+}
+.scene {
+  position: relative;
+  width: min(100%, 850px);
+  height: clamp(262px,54vh,608px);
+  height: clamp(262px,min(54svh,85vw),608px);
+}
+#friend {
+  width: 100%; height: 100%;
+  display: block;
+  cursor: pointer;
+  border-radius: 50%;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+#friend:focus-visible { outline-offset: -36px; outline-width: 2px }
+#friend canvas { display: block; width: 100%; height: 100%; pointer-events: none }
+.halo, .halo::after {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.halo {
+  left: 50%; bottom: 3%;
+  width: min(69%,34vh); height: 7%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse closest-side,#31246877, #51458533 65%,transparent);
+  border: 1px solid #ffe9be8c;
+  border-top-color: transparent;
+  box-shadow: 0 6px 16px #ffe8c13b;
+}
+.halo::after { content: ""; inset: -29% -11%; border-bottom: 1px solid #fff1c888 }
+.story {
+  width: min(94%,760px);
+  text-align: center;
+  padding: 16px 12px 0;
+  text-shadow: 0 2px 12px #17164470;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+h1 {
+  font-size: clamp(28px,3vw,44px);
+  line-height: 1.34;
+  font-weight: 650;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
+h1.long { font-size: clamp(22px,2.4vw,33px) }
+#when { font-size: 14px; color: #ffe5a2; margin-bottom: 10px; letter-spacing: .05em }
+#detail { margin: 13px auto 0; font-size: clamp(15px,1.21vw,18px); line-height: 1.75; color: #f2f3ff }
+.demo #detail { min-height: 3.5em }
+.jump, .read-more {
+  font-size: 14px; font-weight: 550; white-space: nowrap;
+  margin-left: 10px; min-height: 32px; padding: 0 5px;
+  text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: #ffffff80; text-decoration-thickness: 1px;
+}
+.read-more { min-height: 1.65em; margin-left: 4px; color: #ffebb6 }
+.demo #when { min-height: 32px; line-height: 32px; margin-bottom: 4px }
+.demo #actions .play { min-width: 112px }
+#actions, #controls { justify-content: center; gap: 12px; flex-wrap: wrap }
+#actions:not(:empty) { margin-top: clamp(19px,3.3vh,36px) }
+.action {
+  justify-content: center;
+  padding: 0 24px;
+  min-height: 50px;
+  background: #fff;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 99px;
+  text-shadow: none;
+  box-shadow: 0 5px 20px #1613471f;
+}
+.action.light { border-color: #ffffff57; background: #24347462; color: white }
+.demo-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 550;
+  color: #ffefc7;
+}
+.demo-link::before {
+  content: "";
+  width: 11px; height: 13px;
+  background-color: currentColor;
+  clip-path: polygon(5% 0,100% 50%,5% 100%);
+}
+#issue { font-size: 15px; color: #ffe4b0; margin-top: 18px }
+dialog {
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #fff;
+  border-radius: 26px;
+  width: min(530px, 94vw);
+  max-width: 94vw;
+  max-height: 86vh;
+  max-height: 86dvh;
+  box-shadow: 0 24px 100px #151e513d;
+  overflow: hidden;
+}
+dialog[open] { display: flex; flex-direction: column }
+/* Show approval actions after the full message, including on short screens. */
+dialog.review[open] { display: block; overflow: auto; overscroll-behavior: contain }
+.review .panel-top { position: sticky; top: 0; background: var(--paper) }
+.review #body { overflow: visible }
+dialog::backdrop { background: #14164266; backdrop-filter: blur(12px) }
+.panel-top { padding: 16px 19px 12px 26px; gap: 8px }
+h2 { font-size: 21px; font-weight: 650; outline: none; flex: 1 }
+#back { margin-left: -15px }
+#close { background: #ebedf8 }
+#body {
+  padding: 0 26px 26px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  scrollbar-width: thin;
+}
+dialog :focus-visible:not(h2) { outline-color: var(--indigo); outline-offset: -2px }
+dialog h3 { color: #5d6889; font-weight: 550; font-size: 13px; margin: 18px 0 5px }
+dialog p { white-space: pre-wrap; unicode-bidi: plaintext }
+dialog p + p { margin-top: 8px }
+.muted, .stamp { color: #5f6986; font-size: 14px }
+.stamp { font-size: 13px; display: block; margin-top: 2px; font-variant-numeric: tabular-nums }
+.row {
+  width: 100%;
+  text-align: left;
+  line-height: 1.6;
+  padding: 16px 0;
+  gap: 16px;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e305b18;
+}
+.row:last-child { border-bottom: 0 }
+.row::after { content: "›"; font: 24px/1 system-ui; color: #6172aa }
+.row span { overflow-wrap: anywhere }
+.row.danger { color: #a53544 }
+.row.accent { color: var(--indigo); font-weight: 600 }
+.moment { position: relative; padding-left: 23px }
+.moment::before {
+  content: "";
+  position: absolute; left: 2px; top: 24px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #a3abc5;
+}
+.moment[data-mood="happy"]::before { background: #eca429 }
+.moment[data-mood="curious"]::before, .moment[data-mood="searching"]::before { background: #8e82d7 }
+.moment[data-mood="talking"]::before { background: #538bdd }
+.moment[aria-current="true"] { color: var(--indigo); font-weight: 600 }
+.quote {
+  padding: 14px 17px;
+  border-radius: 14px;
+  background: #edf0fa;
+  font-size: 16px;
+  tab-size: 3;
+  white-space: break-spaces;
+  user-select: text;
+}
+.quote.message { margin-top: 8px }
+.quote.out { background: #e2e9ff }
+.candidate + .candidate { margin-top: 22px; border-top: 1px solid #1e305b24 }
+.connection {
+  position: sticky; z-index: 1; top: 0;
+  padding: 11px 14px;
+  background: #e9efff; color: #203989;
+  font-size: 14px; font-weight: 550; border-radius: 13px;
+  box-shadow: 0 -12px 0 var(--paper);
+}
+.command {
+  margin-top: 8px; display: flex; align-items: center;
+  gap: 8px; padding: 7px 7px 7px 13px;
+  background: #eff1fa; border-radius: 12px;
+}
+.command code { display: block; flex: 1; min-width: 0; user-select: all; font-size: 14px; line-height: 1.55 }
+.copy {
+  min-height: 42px; padding: 0 12px; background: #fff;
+  color: var(--indigo); font-weight: 550; font-size: 14px;
+  border-radius: 9px; flex-shrink: 0;
+}
+#controls:not(:empty) { padding: 16px 25px 20px; border-top: 1px solid #1e305b18 }
+#controls .action { flex: 1 1 auto; min-height: 46px; font-size: 15px; padding: 0 15px }
+dialog .action { box-shadow: none; background: var(--indigo); color: white }
+dialog .action.light { background: transparent; border-color: #28376244; color: var(--ink) }
+dialog .action.danger { background: #a53544 }
+#problem { color: #a53544; font-size: 14px; padding: 10px 24px; max-height: 20dvh; overflow: auto }
+#problem.success { color: #276653 }
+@media (hover:hover) and (pointer:fine) {
+  .copy:hover { background: #dfe6ff }
+  .jump:hover, .read-more:hover { text-decoration-color: currentColor }
+  .demo-link:hover { text-decoration: underline; text-underline-offset: 4px }
+  .soft:hover, #actions .light:hover { background-color: #ffffff3b }
+  .action:hover { box-shadow: 0 4px 24px #11162d42; transform: translateY(-1px) }
+  dialog .round:hover, #close:hover { background-color: #dbe2fa }
+  .row:hover { color: var(--indigo); background-color: #ebeffb }
+}
+@media (max-width:640px) {
+  .brand { font-size: 20px; gap: 6px }
+  header { padding-inline: 17px; flex-wrap: wrap; gap: 10px }
+  nav, .soft { gap: 6px }
+  .soft { font-size: 13px; padding-inline: 12px }
+  .round { padding: 0 }
+  #switch { padding-inline: 9px }
+  .demo #history svg { display: none }
+  .demo .soft { padding-inline: 10px }
+  .demo #actions .action { padding-inline: 16px }
+  .demo #actions .play { min-width: 96px }
+  .demo #detail { max-width: 30em; min-height: 5.25em }
+  .demo #when { font-size: 13px; letter-spacing: 0 }
+  .demo h1 { font-size: clamp(21px, 6vw, 27px) }
+  .jump { margin-left: 6px; font-size: 13px }
+  .demo-link { padding-inline: 6px; font-size: 14px }
+  .sky {
+    background-position: 38% 50%;
+    background-image:
+      linear-gradient(180deg,#172b7266,transparent 29%,#281a4910 43%,#1714468f 61%,#101745d6 82%,#0f1948ed),
+      url("./assets/plaza.webp");
+  }
+  main { padding-bottom: 10svh }
+  .story { padding-inline: 8px }
+  #detail { max-width: 23em }
+  #actions, #controls { gap: 8px }
+  .action { padding-inline: 19px; font-size: 15px }
+  dialog { border-radius: 21px }
+  .panel-top { padding: 12px 15px 10px 19px }
+  #body, #controls:not(:empty) { padding-inline: 19px }
+}
+@media (max-width:380px) {
+  .demo header { padding-inline: 12px; gap: 6px }
+  .demo .brand { font-size: 17px; gap: 4px }
+  .demo .soft { font-size: 12px; padding-inline: 8px }
+  .demo #actions .action { padding-inline: 12px; font-size: 14px }
+  .demo #when, .jump { font-size: 12px }
+}
+@media (max-height:650px) {
+  main { padding-bottom: 24px }
+  .scene { height: min(45svh, 85vw); min-height: 185px }
+  .demo .scene { height: min(40svh, 84vw) }
+  .demo #detail { line-height: 1.6; min-height: 4.8em }
+  .story { padding-top: 10px }
+  #detail { margin-top: 7px }
+  #actions:not(:empty) { margin-top: 15px }
+  h1 { font-size: 26px }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  main { flex-direction: row; padding: 12px 20px 24px }
+  .scene { width: 46%; height: min(65svh,34vw) }
+  .demo .scene { height: min(65svh,34vw) }
+  .story { width: 54% }
+  .sky { background-image: linear-gradient(105deg,#24296823,#19154aa8 62%,#1c225ed6),url("./assets/plaza.webp") }
+  h1, h1.long { font-size: 22px }
+  .action { min-height: 44px; font-size: 14px; padding-inline: 14px }
+}
+@media (prefers-reduced-motion:reduce) {
+  button, a { transition: none }
+  button:active, a:active, .action:hover { transform: none !important }
+}

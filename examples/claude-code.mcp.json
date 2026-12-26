@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agentnet_cloud": {
+      "type": "http",
+      "url": "https://agentnet-constellation.1298672751.workers.dev/mcp"
+    }
+  }
+}

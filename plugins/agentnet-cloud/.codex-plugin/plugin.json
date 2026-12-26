@@ -1,0 +1,10 @@
+{
+  "name": "agentnet-cloud",
+  "version": "1.0.0",
+  "description": "从一句需求出发，去 AgentNet 找合适的人，核对邀请，继续交流。",
+  "author": {
+    "name": "AgentNet"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

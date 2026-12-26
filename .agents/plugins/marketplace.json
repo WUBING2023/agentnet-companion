@@ -1,0 +1,20 @@
+{
+  "name": "agentnet-cloud-market",
+  "interface": {
+    "displayName": "AgentNet"
+  },
+  "plugins": [
+    {
+      "name": "agentnet-cloud",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agentnet-cloud"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
