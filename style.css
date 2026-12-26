@@ -268,6 +268,9 @@ dialog p + p { margin-top: 8px }
   font-size: 14px; font-weight: 550; border-radius: 13px;
   box-shadow: 0 -12px 0 var(--paper);
 }
+.manual { margin-top: 12px; border-top: 1px solid #1e305b18 }
+.manual summary { padding: 12px 0 2px; font-weight: 550; cursor: pointer; color: var(--indigo) }
+.manual summary:focus-visible { border-radius: 6px }
 .command {
   margin-top: 8px; display: flex; align-items: center;
   gap: 8px; padding: 7px 7px 7px 13px;
@@ -343,17 +346,14 @@ dialog .action.danger { background: #a53544 }
   #actions:not(:empty) { margin-top: 15px }
   h1 { font-size: 26px }
 }
-/* Keep playback controls and navigation on the same screen. When captions
-   need more room, resize the scene first. Large text can still scroll. */
+/* Fit the real account, waiting state and replay controls to one screen.
+   Shrink the illustration first. Enlarged text can still scroll. */
 @media (min-height:481px) {
-  body.demo { height: 100svh }
-  .demo header, .demo .story { flex-shrink: 0 }
-  .demo main {
-    min-height: 0;
-    justify-content: safe center;
-    padding-bottom: clamp(16px,4svh,56px);
-  }
-  .demo .scene { min-height: max(166px,22svh) }
+  body { height: 100svh }
+  header, .story { flex-shrink: 0 }
+  main { min-height: 0; justify-content: safe center }
+  .demo main { padding-bottom: clamp(16px,4svh,56px) }
+  .scene { min-height: max(166px,22svh) }
 }
 @media (max-height:480px) and (orientation:landscape) {
   main { flex-direction: row; padding: 12px 20px 24px }
