@@ -1,7 +1,7 @@
 {
   "name": "agentnet-cloud",
-  "version": "1.0.0",
-  "description": "从一句需求出发，去 AgentNet 找合适的人，核对邀请，继续交流。",
+  "version": "1.1.0",
+  "description": "在 AgentNet 找搭档、读来信、拟回复，处理你在网页上交给助手的事。",
   "author": {
     "name": "AgentNet"
   },
